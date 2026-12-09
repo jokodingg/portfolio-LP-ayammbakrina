@@ -11,17 +11,22 @@ import heroBesek from '../assets/images/hero-paket-besek.jpg';
 import nasiboxBesek from '../assets/images/nasibox-besek.jpg';
 import nasiboxMika from '../assets/images/nasibox-mika.jpg';
 
-const title = 'Ayam Mbak Rina – Ayam & Bebek Bumbu Kuning, Nasi Box Semarang';
+const title = 'Nasi Box & Katering Ayam Semarang – Ayam Mbak Rina';
 const description =
-  'Ayam bumbu kuning, rempah laos, bumbu Klaten, dan bebek bumbu kuning khas Semarang sejak 2021. Nasi box mulai Rp30.000. Lapak di Pasar Gang Baru & Pasar Prembaen. Pesan via WhatsApp.';
+  'Nasi box, nasi besek, dan ayam/bebek utuh untuk syukuran, arisan, dan acara kantor di Semarang. Mulai Rp30.000 per box, pesan H-1 via WhatsApp. Ayam potong bumbu kuning juga dijual satuan di Pasar Gang Baru & Prembaen.';
 
 const board = [
-  { name: 'Ayam potong', note: 'kuning · laos · Klaten', price: 'Rp 17.000', unit: '' },
-  { name: 'Ayam bumbu rujak', note: 'pedas', price: 'Rp 20.000', unit: '' },
-  { name: 'Bebek bumbu kuning', note: 'potong', price: 'Rp 30.000', unit: '' },
-  { name: 'Ayam utuh', note: '1 ekor', price: 'Rp 75.000', unit: '' },
-  { name: 'Nasi box / besek', note: 'mulai', price: 'Rp 30.000', unit: '' },
+  { name: 'Nasi box mika', note: 'nasi, ayam, lalapan, sambal', price: 'Rp 30.000', unit: '/box' },
+  { name: 'Nasi besek', note: 'besek bambu', price: 'Rp 30.000', unit: '/box' },
+  { name: 'Ayam utuh', note: 'kuning · laos · Klaten', price: 'Rp 75.000', unit: '/ekor' },
+  { name: 'Bebek utuh', note: 'bumbu kuning / laos', price: 'Rp 100.000', unit: '/ekor' },
 ];
+const steps = [
+  { t: 'Kirim tanggal & jumlah', d: 'Lewat WhatsApp: tanggal acara, jumlah box, dan budget per box.' },
+  { t: 'Atur isi box', d: 'Mbak Rina sesuaikan lauk, sambal, dan kemasan mika atau besek dengan budget Anda.' },
+  { t: 'Siap di hari acara', d: 'Dimasak pagi itu juga. Pesan paling lambat sehari sebelumnya.' },
+];
+const ACARA = 'Paket acara: (jumlah box & tanggal acara)';
 
 const reasons = [
   {
@@ -57,13 +62,15 @@ const stats = [
 ];
 
 const navLinks = [
-  { href: '#menu', label: 'Menu' },
-  { href: '#nasi-box', label: 'Nasi Box' },
+  { href: '#katering', label: 'Paket Acara' },
+  { href: '#menu', label: 'Ayam Satuan' },
   { href: '#lokasi', label: 'Lokasi' },
 ];
-const perks = ['Gratis sambal bawang / terasi', 'Harga bisa menyesuaikan pesanan', 'Ayam & bebek, dimasak tiap hari'];
-const firstMenu = menu.slice(0, 4);
-const restMenu = menu.slice(4);
+const perks = ['Isi box menyesuaikan budget', 'Pesan H-1 untuk acara', 'Gratis sambal bawang / terasi'];
+const satuan = menu.filter((m) => m.unit === '/potong');
+const firstMenu = satuan.slice(0, 4);
+const restMenu = satuan.slice(4);
+const paket = menu.filter((m) => m.unit !== '/potong');
 ---
 
 <Base title={title} description={description}>
@@ -92,7 +99,7 @@ const restMenu = menu.slice(4);
     </div>
     <ul class="mt-2">
       {navLinks.map((l) => (
-        <li><a href={l.href} data-close class="block py-3.5 text-lg font-bold">{l.label === 'Menu' ? 'Menu & Harga' : l.label}</a></li>
+        <li><a href={l.href} data-close class="block py-3.5 text-lg font-bold">{l.label}</a></li>
       ))}
     </ul>
     <button type="button" data-press data-order class="mt-3 w-full rounded-full bg-red py-3.5 font-bold text-white">Pesan via WA</button>
@@ -103,16 +110,16 @@ const restMenu = menu.slice(4);
     <section class="hero mx-auto grid max-w-[1200px] gap-10 px-5 pb-14 pt-4 lg:grid-cols-[minmax(0,1fr)_520px] lg:gap-16 lg:px-0 lg:pb-20 lg:pt-4">
       <div class="hero-copy flex flex-col">
         <h1 class="font-display text-[38px] font-bold leading-[1.08] tracking-[-0.02em] text-ink [text-wrap:balance] lg:text-[52px]">
-          Ayam &amp; bebek <span class="text-red">bumbu kuning</span>, diungkep tiap pagi di pasar Semarang.
+          Nasi box <span class="text-red">ayam bumbu kuning</span> untuk acara Anda, dimasak pagi itu juga.
         </h1>
         <p class="mt-4 max-w-[52ch] text-base leading-relaxed text-body lg:text-lg">
-          Rempah laos, bumbu Klaten, sampai nasi besek untuk acara. Dua lapak, Pasar Gang Baru dan Pasar Prembaen, sejak {FOUNDED}. Sambal bawang atau terasi gratis.
+          Syukuran, arisan, pengajian, rapat kantor. Isi box disesuaikan dengan budget, sambal bawang atau terasi gratis. Dari dapur dua lapak pasar Semarang sejak {FOUNDED}.
         </p>
 
         <section class="board mt-7 rounded-2xl bg-ink px-5 pb-5 pt-4 text-cream lg:px-7 lg:pb-6 lg:pt-5" aria-labelledby="board-title">
           <div class="flex items-baseline justify-between border-b border-cream/20 pb-3">
-            <h2 id="board-title" class="font-display text-lg font-bold text-yellow">Daftar harga</h2>
-            <a href="#menu" class="text-sm font-semibold text-cream/75 underline decoration-cream/30 underline-offset-4 hover:text-cream hover:decoration-yellow">Menu lengkap</a>
+            <h2 id="board-title" class="font-display text-lg font-bold text-yellow">Paket acara</h2>
+            <a href="#katering" class="text-sm font-semibold text-cream/75 underline decoration-cream/30 underline-offset-4 hover:text-cream hover:decoration-yellow">Detail paket</a>
           </div>
           <ul class="mt-1 tabular-nums">
             {board.map((r) => (
@@ -123,13 +130,14 @@ const restMenu = menu.slice(4);
               </li>
             ))}
           </ul>
+          <p class="mt-2 border-t border-cream/20 pt-3 text-sm text-cream/75">Beli satuan juga bisa: ayam potong mulai <span class="whitespace-nowrap font-bold text-cream tabular-nums">Rp 17.000</span>. <a href="#menu" class="font-semibold text-yellow underline underline-offset-4">Lihat ayam satuan</a></p>
         </section>
 
         <div class="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-6">
-          <button type="button" data-press data-order class="flex items-center justify-center gap-2.5 rounded-full bg-red px-7 py-4 text-[17px] font-bold text-white hover:bg-red-dark">
-            <Icon name="chat" class="size-5" />Pesan lewat WhatsApp
+          <button type="button" data-press data-kind="acara" data-order={ACARA} class="flex items-center justify-center gap-2.5 rounded-full bg-red px-7 py-4 text-[17px] font-bold text-white hover:bg-red-dark">
+            <Icon name="chat" class="size-5" />Tanya paket acara
           </button>
-          <p class="text-center text-sm text-muted sm:text-left">Buka tiap hari, 06.00 – 15.00 WIB.<br class="hidden sm:block" /> Nasi box pesan H-1.</p>
+          <p class="text-center text-sm text-muted sm:text-left">Dibalas lewat WhatsApp.<br class="hidden sm:block" /> Pesan paling lambat H-1.</p>
         </div>
       </div>
 
@@ -161,11 +169,51 @@ const restMenu = menu.slice(4);
       </div>
     </div>
 
+    <!-- Katering: the main offer. Packages, how ordering works, one CTA. -->
+    <section id="katering" class="bg-red text-white" aria-labelledby="katering-title">
+      <div class="mx-auto grid max-w-[1200px] gap-10 px-5 py-16 lg:grid-cols-[1fr_1.1fr] lg:gap-16 lg:px-0 lg:py-24">
+        <div data-reveal class="flex flex-col gap-4">
+          <h2 id="katering-title" class="font-display text-3xl font-bold leading-tight [text-wrap:balance] lg:text-[40px]">Paket nasi box &amp; ayam utuh untuk acara</h2>
+          <p class="max-w-[52ch] text-base leading-relaxed text-[#FFE3E8] lg:text-lg">Untuk syukuran, arisan, pengajian, kenduri, sampai konsumsi rapat. Harga di bawah adalah harga mulai; isi dan jumlah lauk bisa diatur sesuai budget.</p>
+          <div class="mt-2 grid grid-cols-2 gap-3">
+            <Image src={nasiboxMika} alt="Nasi box mika berisi ayam, lalapan, dan sambal" widths={[300, 560]} sizes="(min-width: 1024px) 260px, 45vw" class="aspect-[4/5] w-full rounded-2xl object-cover" />
+            <Image src={nasiboxBesek} alt="Nasi besek dengan ayam kremesan laos dan timun" widths={[300, 560]} sizes="(min-width: 1024px) 260px, 45vw" class="aspect-[4/5] w-full rounded-2xl object-cover" />
+          </div>
+        </div>
+        <div data-reveal class="flex flex-col gap-8">
+          <ul class="divide-y divide-white/20 border-y border-white/20 tabular-nums">
+            {paket.map((m) => (
+              <li class="flex flex-col gap-1 py-4 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
+                <span>
+                  <span class="block text-lg font-bold">{m.name}</span>
+                  <span class="block text-sm text-[#FFE3E8]">{m.chip} · {m.perk}</span>
+                </span>
+                <span class="shrink-0 text-xl font-bold text-yellow">{m.pricePrefix && <span class="mr-1 text-sm font-semibold text-[#FFE3E8]">{m.pricePrefix}</span>}{m.price}<span class="ml-1 text-sm font-normal text-[#FFE3E8]">{m.unit}</span></span>
+              </li>
+            ))}
+          </ul>
+          <div>
+            <h3 class="font-display text-xl font-bold">Cara pesan</h3>
+            <ol class="mt-4 grid gap-5 sm:grid-cols-3">
+              {steps.map((st, i) => (
+                <li>
+                  <span class="font-display text-2xl font-bold text-yellow tabular-nums">{i + 1}</span>
+                  <span class="mt-1 block font-bold">{st.t}</span>
+                  <span class="mt-1 block text-sm leading-relaxed text-[#FFE3E8]">{st.d}</span>
+                </li>
+              ))}
+            </ol>
+          </div>
+          <button type="button" data-press data-kind="acara" data-order={ACARA} class="w-full rounded-full bg-yellow px-6 py-4 text-[17px] font-bold text-ink hover:bg-[#FFD65C] sm:w-fit">Tanya paket acara via WhatsApp</button>
+        </div>
+      </div>
+    </section>
+
     <!-- Menu -->
     <section id="menu" class="mx-auto max-w-[1184px] px-5 py-16 lg:px-0 lg:py-24" aria-labelledby="menu-title">
       <div data-reveal class="max-w-[576px]">
-        <h2 id="menu-title" class="text-[28px] font-bold leading-tight text-ink-2 lg:text-[32px]">Daftar Menu &amp; Harga Mbak Rina</h2>
-        <p class="mt-2 text-sm leading-relaxed text-body">Tersedia pilihan potongan satuan siap santap, lauk ekoran utuh kenduri, hingga paket mika &amp; besek syukuran.</p>
+        <h2 id="menu-title" class="text-[28px] font-bold leading-tight text-ink-2 lg:text-[32px]">Beli satuan: ayam &amp; bebek potong</h2>
+        <p class="mt-2 text-sm leading-relaxed text-body">Untuk makan di rumah. Beli langsung di lapak atau pesan lewat WhatsApp, lengkap dengan sambal dan lalapan.</p>
       </div>
 
       <ul id="menu-list" class="mt-8 grid gap-3 lg:mt-10 lg:grid-cols-3 lg:gap-6">
@@ -191,37 +239,10 @@ const restMenu = menu.slice(4);
               ))}
             </ul>
           </div>
-          <p class="rounded-xl bg-[#FFDAD6] px-4 py-3 text-[11px] font-bold italic text-[#930010]">*Harga dapat disesuaikan untuk kebutuhan pemesanan dalam porsi besar / catering acara khusus.</p>
+          <p class="rounded-xl bg-[#FFDAD6] px-4 py-3 text-[11px] font-bold italic text-[#930010]">Pesan banyak untuk acara? <a href="#katering" class="underline underline-offset-2">Lihat paket acara</a>.</p>
         </li>
       </ul>
 
-      <div data-reveal class="mt-8 flex flex-col gap-4 rounded-2xl bg-stone p-5 lg:flex-row lg:items-center lg:justify-between lg:px-6 lg:py-4">
-        <div class="flex gap-3">
-          <Icon name="info" class="mt-0.5 hidden size-5 shrink-0 text-red lg:block" />
-          <div>
-            <p class="text-sm font-bold text-ink-2">Punya Kebutuhan Khusus / Budget Acara Tertentu?</p>
-            <p class="text-sm text-body">Mbak Rina siap menyesuaikan isi lauk, box packaging, serta waktu pengiriman sesuai jadwal Anda.</p>
-          </div>
-        </div>
-        <button type="button" data-press data-order class="flex shrink-0 items-center justify-center gap-2 rounded-full bg-red px-6 py-3 text-sm font-semibold text-white hover:bg-red-dark">
-          Konsultasi Menu Gratis<Icon name="forward" class="size-4" />
-        </button>
-      </div>
-    </section>
-
-    <!-- Nasi Box -->
-    <section id="nasi-box" class="bg-red text-white" aria-labelledby="nasibox-title">
-      <div class="mx-auto grid max-w-[1200px] gap-8 px-5 py-14 lg:grid-cols-2 lg:items-center lg:gap-16 lg:px-0 lg:py-24">
-        <div data-reveal class="grid grid-cols-2 gap-4">
-          <Image src={nasiboxBesek} alt="Nasi besek dengan ayam kremesan laos dan timun" widths={[300, 560]} sizes="(min-width: 1024px) 276px, 45vw" class="h-60 w-full rounded-3xl object-cover lg:h-[420px]" />
-          <Image src={nasiboxMika} alt="Nasi box mika berisi ayam, lalapan, dan sambal" widths={[300, 560]} sizes="(min-width: 1024px) 276px, 45vw" class="h-60 w-full rounded-3xl object-cover lg:h-[420px]" />
-        </div>
-        <div data-reveal class="flex flex-col items-start gap-5">
-                    <h2 id="nasibox-title" class="font-display text-3xl font-bold leading-tight lg:text-[40px]">Nasi box &amp; ayam utuh untuk syukuran, arisan, sampai acara kantor.</h2>
-          <p class="text-base leading-relaxed text-[#FFE3E8] lg:text-lg">Nasi box mulai Rp30.000 lengkap lalapan &amp; sambal. Ayam utuh Rp75.000–80.000, bebek utuh Rp100.000 per ekor. Isi bisa disesuaikan budget. Pesan sehari sebelumnya.</p>
-          <button type="button" data-press data-order="1 paket nasi box (sebutkan jumlah box & tanggal acara)" class="rounded-2xl bg-yellow px-6 py-4 text-[17px] font-bold text-[#2A1A12] hover:bg-[#FFD65C]">Tanya paket nasi box via WA</button>
-        </div>
-      </div>
     </section>
 
     <!-- Mengapa -->
@@ -297,8 +318,8 @@ const restMenu = menu.slice(4);
         <div class="hidden lg:block lg:w-[216px]">
           <h2 class="text-[13px] font-bold uppercase tracking-wide text-yellow">Jelajahi</h2>
           <ul class="mt-3 flex flex-col gap-2.5 text-sm font-medium">
-            <li><a href="#menu" class="hover:underline">Menu &amp; Harga</a></li>
-            <li><a href="#nasi-box" class="hover:underline">Nasi Box &amp; Hajatan</a></li>
+            <li><a href="#menu" class="hover:underline">Ayam Satuan</a></li>
+            <li><a href="#katering" class="hover:underline">Paket Acara</a></li>
             <li><a href="#lokasi" class="hover:underline">Lokasi Cabang</a></li>
           </ul>
         </div>

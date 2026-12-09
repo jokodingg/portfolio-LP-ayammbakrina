@@ -165,6 +165,7 @@ Header sticky krem 95% dengan blur, logo di kiri, link teks dan satu tombol mera
 ## Do's and Don'ts
 
 ### Do:
+- **Do** dahulukan katering (nasi box, besek, ayam/bebek utuh); ayam potong satuan tetap ditawarkan sebagai pilihan kedua.
 - **Do** tampilkan harga asli dengan format "Rp 17.000".
 - **Do** pakai foto asli dari lapak, dengan caption yang menyebut isinya.
 - **Do** batasi gerak pada satu momen hero (foto terbuka dari bawah, teks muncul pelan, ease-out-expo), dan matikan semuanya saat `prefers-reduced-motion`.

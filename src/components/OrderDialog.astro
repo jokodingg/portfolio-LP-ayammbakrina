@@ -8,9 +8,8 @@ import { WA_NUMBER } from '../data/site';
     <button type="button" data-close class="absolute right-4 top-4 grid size-10 place-items-center rounded-full bg-stone-2 hover:bg-stone" aria-label="Tutup form pesanan"><Icon name="close" class="size-5" /></button>
 
     <div class="pr-12 lg:pr-0">
-      <p class="text-xs font-bold uppercase tracking-wide text-red">Format Cepat Pesanan</p>
-      <h2 id="order-title" tabindex="-1" autofocus class="mt-1 text-2xl font-bold text-ink-2 outline-none">Rencanakan Pesanan Anda Sekarang</h2>
-      <p class="mt-1 text-sm leading-relaxed text-body">Tuliskan detail pesanan Anda di bawah ini, lalu kirim format chat yang siap diproses oleh kasir Mbak Rina.</p>
+      <h2 id="order-title" tabindex="-1" autofocus class="text-2xl font-bold text-ink-2 outline-none"><span data-for="acara">Tanya paket acara</span><span data-for="satuan">Pesan ayam satuan</span></h2>
+      <p class="mt-1 text-sm leading-relaxed text-body">Isi singkat di bawah, lalu kirim ke WhatsApp. Mbak Rina akan membalas dengan konfirmasi isi dan harga.</p>
     </div>
 
     <form id="order-form" class="flex flex-col gap-3 rounded-2xl bg-white lg:mr-6 lg:mt-6 lg:p-4 lg:shadow-[0_1px_3px_rgba(30,20,16,0.06)]" novalidate>
@@ -28,6 +27,16 @@ import { WA_NUMBER } from '../data/site';
             <option>Sambal Terasi</option>
             <option>Tanpa sambal</option>
           </select>
+        </label>
+      </div>
+      <div data-for="acara" class="grid gap-3 sm:grid-cols-2 sm:gap-2">
+        <label class="flex flex-col gap-1">
+          <span class="text-[11px] font-bold text-ink-2">Tanggal acara</span>
+          <input name="date" type="date" class="field" />
+        </label>
+        <label class="flex flex-col gap-1">
+          <span class="text-[11px] font-bold text-ink-2">Jumlah box / porsi</span>
+          <input name="qty" inputmode="numeric" placeholder="Contoh: 50 box" class="field" />
         </label>
       </div>
       <label class="flex flex-col gap-1">
@@ -55,6 +64,8 @@ import { WA_NUMBER } from '../data/site';
     color: var(--color-ink-2);
     border: 1.5px solid transparent;
   }
+  #order-dialog:not([data-kind='acara']) [data-for='acara'],
+  #order-dialog[data-kind='acara'] [data-for='satuan'] { display: none; }
   .field::placeholder { color: var(--color-muted); }
   .field[aria-invalid='true'] { border-color: var(--color-red); background: #FFF5F5; }
 </style>
@@ -83,6 +94,7 @@ import { WA_NUMBER } from '../data/site';
     const preset = btn.dataset.order;
     if (preset && !items.value.includes(preset)) items.value = items.value ? `${items.value}, ${preset}` : preset;
     branch.value = btn.dataset.branch ?? '';
+    dialog.dataset.kind = btn.dataset.kind ?? 'satuan';
     setStatus(null);
     dialog.showModal();
   });
@@ -112,9 +124,11 @@ import { WA_NUMBER } from '../data/site';
 
     const d = new FormData(form);
     const text = [
-      'Halo Mbak Rina, saya mau pesan:',
+      dialog.dataset.kind === 'acara' ? 'Halo Mbak Rina, saya mau tanya paket acara:' : 'Halo Mbak Rina, saya mau pesan:',
       '',
       `Nama: ${d.get('name')}`,
+      ...(dialog.dataset.kind === 'acara' && d.get('date') ? [`Tanggal acara: ${d.get('date')}`] : []),
+      ...(dialog.dataset.kind === 'acara' && d.get('qty') ? [`Jumlah: ${d.get('qty')}`] : []),
       `Pesanan: ${d.get('items')}`,
       `Sambal: ${d.get('sambal')}`,
       ...(d.get('branch') ? [`Cabang: ${d.get('branch')}`] : []),
