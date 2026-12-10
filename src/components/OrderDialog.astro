@@ -95,6 +95,7 @@ import { WA_NUMBER } from '../data/site';
     if (preset && !items.value.includes(preset)) items.value = items.value ? `${items.value}, ${preset}` : preset;
     branch.value = btn.dataset.branch ?? '';
     dialog.dataset.kind = btn.dataset.kind ?? 'satuan';
+    if (btn.dataset.qty) (form.elements.namedItem('qty') as HTMLInputElement).value = btn.dataset.qty;
     setStatus(null);
     dialog.showModal();
   });

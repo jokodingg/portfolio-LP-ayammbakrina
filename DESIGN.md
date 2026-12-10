@@ -71,11 +71,16 @@ components:
     textColor: "#FFFFFF"
     rounded: "{rounded.full}"
     padding: "16px 24px"
-  price-board:
-    backgroundColor: "{colors.ink}"
-    textColor: "{colors.cream}"
-    rounded: "{rounded.md}"
-    padding: "20px 28px"
+  price-tag:
+    backgroundColor: "{colors.cream}"
+    textColor: "{colors.ink}"
+    rounded: "6px"
+    padding: "8px 12px 8px 26px"
+  box-counter:
+    backgroundColor: "#FFFFFF"
+    textColor: "{colors.ink}"
+    rounded: "14px"
+    padding: "20px"
   card-menu:
     backgroundColor: "#FFFFFF"
     textColor: "{colors.ink}"
@@ -86,14 +91,14 @@ components:
 
 ## Overview
 
-**Creative North Star: "Papan Harga Lapak"**
+**Creative North Star: "Meja Pesanan"**
 
-Halaman ini terasa seperti berdiri di depan lapak pasar: foto makanan apa adanya, papan harga yang jujur, dan satu cara memesan (WhatsApp). Isinya fakta yang bisa dicek, yaitu harga, jam buka, alamat lapak, dan bumbu, bukan slogan. Warnanya diambil dari logo: merah cabai, kuning kunyit, dan latar krem seperti kertas nasi.
+Halaman ini terasa seperti pesanan yang dijajarkan di meja: foto makanan apa adanya dengan label harga yang menempel, hitungan box yang jujur, dan satu cara memesan (WhatsApp). Isinya fakta yang bisa dicek, yaitu harga, jam buka, alamat lapak, dan bumbu, bukan slogan. Warnanya diambil dari logo: merah cabai, kuning kunyit, dan latar krem seperti kertas nasi.
 
-Kepadatannya sedang. Satu foto besar lebih baik daripada banyak kartu kecil yang melayang. Gerak hanya ada di satu momen, yaitu saat hero dimuat.
+Kepadatannya sedang. Satu foto besar lebih baik daripada banyak kartu kecil yang melayang. Gerak hanya ada di satu momen: foto-foto di meja terbuka dari bawah secara berurutan saat hero dimuat.
 
 **Key Characteristics:**
-- Papan harga berwarna gelap dengan garis titik-titik penghubung (leader) sebagai elemen khas.
+- Label harga kertas (krem, berlubang) yang menempel di foto, dan penghitung box di hero, sebagai elemen khas.
 - Foto asli dari lapak; tidak ada ilustrasi atau stok.
 - Semua CTA mengarah ke WhatsApp.
 - Harga ditulis lengkap: "Rp 17.000", angka tabular.
@@ -134,7 +139,7 @@ Palet hangat dari logo: merah untuk aksi, kuning untuk sorotan, krem sebagai ker
 
 ## Layout
 
-Container 1200px dengan gutter 20px di mobile. Hero dua kolom di ≥1024px (teks + papan harga | foto 520px, rasio 4:5); di mobile ditumpuk dengan papan harga dan CTA di atas foto, supaya harga dan tombol pesan langsung terlihat. Jarak antar-section 64px di mobile dan 96px di desktop. Di mobile, menu tampil sebagai baris ringkas dan sisanya disembunyikan di balik "Lihat menu lain".
+Container 1200px dengan gutter 20px di mobile. Hero: baris atas berisi judul di kiri dan penghitung box 400px di kanan, lalu deretan foto Meja Pesanan selebar container. Di mobile: judul, penghitung, lalu carousel foto. Jarak antar-section 64px di mobile dan 96px di desktop. Di mobile, menu tampil sebagai baris ringkas dan sisanya disembunyikan di balik "Lihat menu lain".
 
 ## Elevation & Depth
 
@@ -144,7 +149,7 @@ Hampir datar. Kedalaman berasal dari perbedaan warna permukaan (krem → putih �
 
 ## Shapes
 
-Sudut lembut yang konsisten: 12px untuk elemen kecil, 16px untuk kartu dan papan, 20px untuk foto hero, dan pil (full) untuk semua tombol. Garis titik-titik penghubung di papan harga adalah satu-satunya garis dekoratif.
+Sudut lembut yang konsisten: 12px untuk elemen kecil, 16px untuk kartu dan papan, 20px untuk foto hero, dan pil (full) untuk semua tombol. Garis putus-putus di penghitung box adalah satu-satunya garis dekoratif.
 
 ## Components
 
@@ -153,8 +158,11 @@ Sudut lembut yang konsisten: 12px untuk elemen kecil, 16px untuk kartu dan papan
 - **Secondary:** pil batu, teks arang, ukuran kecil untuk "+ Pesan" di kartu menu.
 - **Cabang:** pil hijau dengan ikon chat, hanya di kartu lokasi.
 
-### Papan Harga (signature)
-Latar arang, judul kuning (Poppins), baris berisi nama + keterangan kecil + garis titik + harga bold tabular. Di mobile, keterangan turun ke baris kedua.
+### Meja Pesanan (signature)
+Deretan foto lebar penuh dengan lebar berbeda (1.45 : 1 : 0.85), sudut 12px, tinggi 380px di desktop; di mobile menjadi carousel geser. Tiap foto membawa **label harga**: kertas krem berlubang di pojok kiri bawah, nama + harga Poppins merah tabular.
+
+### Penghitung Box (signature)
+Kotak putih dengan garis arang 2px: stepper − / jumlah / + (langkah 10, minimal 10), "box × Rp 30.000", garis putus-putus, lalu total merah "Mulai Rp …". Tombolnya membawa jumlah box ke form WhatsApp.
 
 ### Cards / Containers
 Kartu menu putih dengan sudut 16px, tanpa border; foto 208px di desktop dengan tag menu (tanpa emoji) dan chip.
@@ -176,3 +184,4 @@ Header sticky krem 95% dengan blur, logo di kiri, link teks dan satu tombol mera
 - **Don't** susun kartu identik berisi ikon + judul + teks sebagai struktur section.
 - **Don't** pakai easing yang memantul, animasi yang berulang terus, atau titik "live" yang statis.
 - **Don't** tambahkan font ketiga.
+- **Don't** kembali ke hero dua kolom (teks kiri, foto kanan) atau kotak harga gelap.

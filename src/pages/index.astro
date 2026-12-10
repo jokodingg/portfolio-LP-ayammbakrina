@@ -10,16 +10,16 @@ import logo from '../assets/images/logo-mbak-rina-hd.png';
 import heroBesek from '../assets/images/hero-paket-besek.jpg';
 import nasiboxBesek from '../assets/images/nasibox-besek.jpg';
 import nasiboxMika from '../assets/images/nasibox-mika.jpg';
+import ayamUtuhImg from '../assets/images/menu-ayam-utuh.jpg';
 
 const title = 'Nasi Box & Katering Ayam Semarang – Ayam Mbak Rina';
 const description =
   'Nasi box, nasi besek, dan ayam/bebek utuh untuk syukuran, arisan, dan acara kantor di Semarang. Mulai Rp30.000 per box, pesan H-1 via WhatsApp. Ayam potong bumbu kuning juga dijual satuan di Pasar Gang Baru & Prembaen.';
 
-const board = [
-  { name: 'Nasi box mika', note: 'nasi, ayam, lalapan, sambal', price: 'Rp 30.000', unit: '/box' },
-  { name: 'Nasi besek', note: 'besek bambu', price: 'Rp 30.000', unit: '/box' },
-  { name: 'Ayam utuh', note: 'kuning · laos · Klaten', price: 'Rp 75.000', unit: '/ekor' },
-  { name: 'Bebek utuh', note: 'bumbu kuning / laos', price: 'Rp 100.000', unit: '/ekor' },
+const meja = [
+  { img: nasiboxMika, name: 'Nasi box mika', price: 'Rp 30.000', unit: '/box', alt: 'Dua nasi box mika berisi ayam bumbu kuning dan laos, lalapan, timun, dan sambal', sizes: '(min-width: 1024px) 520px, 78vw', first: true },
+  { img: heroBesek, name: 'Ayam utuh kremesan laos, dalam besek', price: 'Rp 75.000', unit: '/ekor', alt: 'Ayam utuh bertabur kremesan laos dalam besek bambu dengan timun, kemangi, dan sambal', sizes: '(min-width: 1024px) 360px, 78vw' },
+  { img: ayamUtuhImg, name: 'Ayam utuh bumbu kuning', price: 'Rp 75.000', unit: '/ekor', alt: 'Ayam utuh bumbu kuning dalam kotak dengan timun, kemangi, dan sambal', sizes: '(min-width: 1024px) 300px, 78vw' },
 ];
 const steps = [
   { t: 'Kirim tanggal & jumlah', d: 'Lewat WhatsApp: tanggal acara, jumlah box, dan budget per box.' },
@@ -106,50 +106,54 @@ const paket = menu.filter((m) => m.unit !== '/potong');
   </dialog>
 
   <main id="main">
-    <!-- Hero: lapak price board. Photo on one side, the prices people actually ask about on the other. -->
-    <section class="hero mx-auto grid max-w-[1200px] gap-10 px-5 pb-14 pt-4 lg:grid-cols-[minmax(0,1fr)_520px] lg:gap-16 lg:px-0 lg:pb-20 lg:pt-4">
-      <div class="hero-copy flex flex-col">
-        <h1 class="font-display text-[38px] font-bold leading-[1.08] tracking-[-0.02em] text-ink [text-wrap:balance] lg:text-[52px]">
-          Nasi box <span class="text-red">ayam bumbu kuning</span> untuk acara Anda, dimasak pagi itu juga.
-        </h1>
-        <p class="mt-4 max-w-[52ch] text-base leading-relaxed text-body lg:text-lg">
-          Syukuran, arisan, pengajian, rapat kantor. Isi box disesuaikan dengan budget, sambal bawang atau terasi gratis. Dari dapur dua lapak pasar Semarang sejak {FOUNDED}.
-        </p>
-
-        <section class="board mt-7 rounded-2xl bg-ink px-5 pb-5 pt-4 text-cream lg:px-7 lg:pb-6 lg:pt-5" aria-labelledby="board-title">
-          <div class="flex items-baseline justify-between border-b border-cream/20 pb-3">
-            <h2 id="board-title" class="font-display text-lg font-bold text-yellow">Paket acara</h2>
-            <a href="#katering" class="text-sm font-semibold text-cream/75 underline decoration-cream/30 underline-offset-4 hover:text-cream hover:decoration-yellow">Detail paket</a>
-          </div>
-          <ul class="mt-1 tabular-nums">
-            {board.map((r) => (
-              <li class="flex items-baseline gap-3 py-2 text-[15px] lg:text-base">
-                <span class="min-w-0">{r.name}<span class="block text-[13px] text-cream/60 sm:ml-1.5 sm:inline">{r.note}</span></span>
-                <span class="leader min-w-6 flex-1" aria-hidden="true"></span>
-                <span class="shrink-0 font-bold">{r.price}<span class="ml-1 text-[13px] font-normal text-cream/60">{r.unit}</span></span>
-              </li>
-            ))}
-          </ul>
-          <p class="mt-2 border-t border-cream/20 pt-3 text-sm text-cream/75">Beli satuan juga bisa: ayam potong mulai <span class="whitespace-nowrap font-bold text-cream tabular-nums">Rp 17.000</span>. <a href="#menu" class="font-semibold text-yellow underline underline-offset-4">Lihat ayam satuan</a></p>
-        </section>
-
-        <div class="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-6">
-          <button type="button" data-press data-kind="acara" data-order={ACARA} class="flex items-center justify-center gap-2.5 rounded-full bg-red px-7 py-4 text-[17px] font-bold text-white hover:bg-red-dark">
-            <Icon name="chat" class="size-5" />Tanya paket acara
-          </button>
-          <p class="text-center text-sm text-muted sm:text-left">Dibalas lewat WhatsApp.<br class="hidden sm:block" /> Pesan paling lambat H-1.</p>
+    <!-- Hero: "Meja Pesanan". The order laid out on a table, price tags on each dish, a live box count. -->
+    <section class="hero mx-auto max-w-[1200px] px-5 pb-12 pt-4 lg:px-0 lg:pb-16 lg:pt-6" aria-labelledby="hero-title">
+      <div class="hero-copy grid gap-6 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end lg:gap-12">
+        <div>
+          <h1 id="hero-title" class="font-display text-[36px] font-bold leading-[1.06] tracking-[-0.02em] text-ink [text-wrap:balance] lg:text-[56px]">
+            Nasi box &amp; ayam utuh untuk acara, dimasak pagi itu juga.
+          </h1>
+          <p class="mt-4 max-w-[56ch] text-base leading-relaxed text-body lg:text-lg">
+            Syukuran, arisan, pengajian, rapat kantor. Isi box menyesuaikan budget, sambal bawang atau terasi gratis. Dari dapur dua lapak pasar Semarang sejak {FOUNDED}.
+          </p>
         </div>
+
+        <form id="hitung" class="rounded-[14px] border-2 border-ink bg-white p-4 lg:w-[400px] lg:p-5" aria-label="Hitung perkiraan biaya nasi box">
+          <p class="flex flex-wrap items-center gap-x-2 gap-y-2 text-lg font-semibold text-ink tabular-nums">
+            <span class="inline-flex items-center rounded-full bg-stone-2">
+              <button type="button" data-step="-10" class="grid size-10 place-items-center rounded-full text-xl font-bold hover:bg-stone" aria-label="Kurangi 10 box">−</button>
+              <input id="hitung-qty" name="qty" value="50" inputmode="numeric" maxlength="3" class="w-12 bg-transparent text-center font-display text-xl font-bold outline-none" aria-label="Jumlah box" />
+              <button type="button" data-step="10" class="grid size-10 place-items-center rounded-full text-xl font-bold hover:bg-stone" aria-label="Tambah 10 box">+</button>
+            </span>
+            <span>box × Rp 30.000</span>
+          </p>
+          <p class="mt-3 flex items-baseline justify-between border-t border-dashed border-ink/30 pt-3">
+            <span class="text-sm text-muted">Mulai</span>
+            <output id="hitung-total" for="hitung-qty" class="font-display text-[28px] font-bold text-red tabular-nums">Rp 1.500.000</output>
+          </p>
+          <button type="button" id="hitung-cta" data-press data-kind="acara" data-qty="50" data-order="50 box nasi box" class="mt-3 flex w-full items-center justify-center gap-2.5 rounded-full bg-red px-6 py-3.5 text-base font-bold text-white hover:bg-red-dark">
+            <Icon name="chat" class="size-5" />Tanyakan untuk tanggal acara
+          </button>
+          <p class="mt-2 text-center text-xs text-muted">Minimal 10 box · pesan paling lambat H-1</p>
+        </form>
       </div>
 
-      <figure class="hero-photo lg:pt-2">
-        <div class="overflow-hidden rounded-[20px] bg-stone">
-          <Image src={heroBesek} alt="Paket nasi besek: ayam kremesan laos, timun, kemangi, dan sambal di besek bambu" widths={[400, 700, 1040]} sizes="(min-width: 1024px) 520px, 92vw" class="aspect-[4/5] w-full object-cover" loading="eager" fetchpriority="high" />
-        </div>
-        <figcaption class="mt-3 flex items-baseline justify-between gap-4 px-1 text-sm text-body">
-          <span>Nasi besek kremesan laos, timun, kemangi &amp; sambal.</span>
-          <span class="shrink-0 font-bold tabular-nums text-ink">Rp 30.000<span class="font-normal text-muted">/box</span></span>
-        </figcaption>
-      </figure>
+      <ul class="meja mt-8 flex snap-x snap-mandatory gap-3 overflow-x-auto pb-2 lg:mt-10 lg:grid lg:grid-cols-[1.45fr_1fr_0.85fr] lg:overflow-visible lg:pb-0" aria-label="Paket acara">
+        {meja.map((m) => (
+          <li class="relative w-[78vw] shrink-0 snap-start overflow-hidden rounded-[12px] bg-stone sm:w-[46vw] lg:w-auto">
+            <Image src={m.img} alt={m.alt} widths={[400, 700, 1000]} sizes={m.sizes} class="h-[300px] w-full object-cover lg:h-[380px]" loading="eager" fetchpriority={m.first ? 'high' : undefined} />
+            <p class="tag absolute bottom-3 left-3 max-w-[calc(100%-24px)] rounded-[6px] bg-cream px-3 py-2 text-ink">
+              <span class="block text-sm font-semibold leading-tight">{m.name}</span>
+              <span class="block font-display text-lg font-bold tabular-nums text-red">{m.price}<span class="ml-1 text-xs font-normal text-muted">{m.unit}</span></span>
+            </p>
+          </li>
+        ))}
+      </ul>
+
+      <p class="mt-4 text-sm text-body lg:text-base">
+        Beli satuan juga bisa: ayam potong bumbu kuning, laos, atau Klaten mulai <span class="whitespace-nowrap font-bold tabular-nums text-ink">Rp 17.000</span>.
+        <a href="#menu" class="whitespace-nowrap font-semibold text-red underline decoration-red/40 underline-offset-4 hover:decoration-red">Lihat ayam satuan</a>
+      </p>
     </section>
 
     <!-- Strip: static row on desktop, running text on mobile -->
@@ -358,6 +362,25 @@ const paket = menu.filter((m) => m.unit !== '/potong');
       );
       targets.forEach((el) => io.observe(el));
     }
+
+    // Hero box count: rough total for the catering ask, carried into the WhatsApp form.
+    const qty = document.getElementById('hitung-qty') as HTMLInputElement | null;
+    const total = document.getElementById('hitung-total');
+    const cta = document.getElementById('hitung-cta');
+    const rupiah = (n: number) => 'Rp ' + n.toLocaleString('id-ID');
+    const sync = (n: number) => {
+      total!.textContent = rupiah(n * 30000);
+      cta!.dataset.qty = `${n} box`;
+      cta!.dataset.order = `${n} box nasi box`;
+    };
+    const read = () => { const n = parseInt(qty!.value.replace(/\D/g, ''), 10); return Number.isFinite(n) && n >= 10 ? Math.min(n, 999) : 50; };
+    qty?.addEventListener('input', () => { const n = parseInt(qty.value.replace(/\D/g, ''), 10); if (n >= 10) sync(Math.min(n, 999)); });
+    qty?.addEventListener('change', () => { const n = read(); qty.value = String(n); sync(n); });
+    document.querySelectorAll<HTMLButtonElement>('[data-step]').forEach((b) => b.addEventListener('click', () => {
+      const n = Math.min(999, Math.max(10, read() + Number(b.dataset.step)));
+      qty!.value = String(n); sync(n);
+    }));
+    document.getElementById('hitung')?.addEventListener('submit', (e) => e.preventDefault());
 
     // Mobile: extra menu items stay collapsed until "Lihat menu lain" is tapped.
     const moreBtn = document.getElementById('menu-more');
