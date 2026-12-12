@@ -159,7 +159,7 @@ Sudut lembut yang konsisten: 12px untuk elemen kecil, 16px untuk kartu dan papan
 - **Cabang:** pil hijau dengan ikon chat, hanya di kartu lokasi.
 
 ### Meja Pesanan (signature)
-Deretan foto lebar penuh dengan lebar berbeda (1.45 : 1 : 0.85), sudut 12px, tinggi 380px di desktop; di mobile menjadi carousel geser. Tiap foto membawa **label harga**: kertas krem berlubang di pojok kiri bawah, nama + harga Poppins merah tabular.
+Deretan foto bertumpu setengah di atas pita merah selebar layar (taplak meja), dengan lebar berbeda (1.45 : 1 : 0.85), sudut 12px, tinggi 380px di desktop; di mobile menjadi carousel geser. Tiap foto membawa **label harga**: kertas krem berlubang di pojok kiri bawah, nama + harga Poppins merah tabular.
 
 ### Penghitung Box (signature)
 Kotak putih dengan garis arang 2px: stepper − / jumlah / + (langkah 10, minimal 10), "box × Rp 30.000", garis putus-putus, lalu total merah "Mulai Rp …". Tombolnya membawa jumlah box ke form WhatsApp.

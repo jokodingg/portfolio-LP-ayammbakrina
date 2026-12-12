@@ -49,6 +49,9 @@ body:has(dialog[open]) { overflow: hidden; }
 .meja > li:nth-child(2) { animation-delay: .08s; }
 .meja > li:nth-child(3) { animation-delay: .16s; }
 .meja { scrollbar-width: none; }
+.meja-band { background: linear-gradient(to bottom, var(--color-cream) 0 46%, var(--color-red) 46%); }
+.preset[aria-pressed='true'] { background: var(--color-ink); border-color: var(--color-ink); color: var(--color-cream); }
+.meja > li { box-shadow: 0 18px 30px -18px rgb(30 20 16 / .55); }
 .meja::-webkit-scrollbar { display: none; }
 /* Price tag: a paper label tucked on the dish, with a punched hole. */
 .meja .tag { box-shadow: 0 2px 6px -2px rgb(30 20 16 / .35); padding-left: 26px; }
