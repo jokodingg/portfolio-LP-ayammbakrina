@@ -19,8 +19,8 @@ colors:
 typography:
   display:
     fontFamily: "Poppins, sans-serif"
-    fontSize: "3.25rem"
-    fontWeight: 700
+    fontSize: "3.5rem"
+    fontWeight: 600
     lineHeight: 1.08
     letterSpacing: "-0.02em"
   headline:
@@ -124,12 +124,12 @@ Palet hangat dari logo: merah untuk aksi, kuning untuk sorotan, krem sebagai ker
 
 ## Typography
 
-**Display Font:** Poppins 700
+**Display Font:** Poppins 600 (hero) dan 700 (judul section)
 **Body Font:** Plus Jakarta Sans (400–800)
 
 **Character:** Poppins yang tebal dan bulat terasa seperti papan nama toko, sedangkan Plus Jakarta Sans tetap terbaca di layar HP.
 
-- **Display** (Poppins 700, 38px → 52px, 1.08, -0.02em): hanya judul hero, dengan `text-wrap: balance`.
+- **Display** (Poppins 600, 36px → 56px, 1.08, -0.02em): hanya judul hero, tanpa titik di akhir, dengan `text-wrap: balance`.
 - **Headline** (Poppins 700, 30–40px): judul section di atas warna merah.
 - **Title** (Jakarta 700, 28–32px): judul section di atas krem.
 - **Body** (Jakarta 400, 14–18px, 1.625): maksimal sekitar 52–65ch.

@@ -1,4 +1,5 @@
 @import 'tailwindcss';
+@import '@fontsource/poppins/600.css';
 @import '@fontsource/poppins/700.css';
 @import '@fontsource/plus-jakarta-sans/500.css';
 @import '@fontsource/plus-jakarta-sans/400.css';
@@ -50,12 +51,11 @@ body:has(dialog[open]) { overflow: hidden; }
 .meja > li:nth-child(3) { animation-delay: .16s; }
 .meja { scrollbar-width: none; }
 .meja-band { background: linear-gradient(to bottom, var(--color-cream) 0 46%, var(--color-red) 46%); }
-.preset[aria-pressed='true'] { background: var(--color-ink); border-color: var(--color-ink); color: var(--color-cream); }
 .meja > li { box-shadow: 0 18px 30px -18px rgb(30 20 16 / .55); }
 .meja::-webkit-scrollbar { display: none; }
 /* Price tag: a paper label tucked on the dish, with a punched hole. */
-.meja .tag { box-shadow: 0 2px 6px -2px rgb(30 20 16 / .35); padding-left: 26px; }
-.meja .tag::before { content: ''; position: absolute; left: 10px; top: 50%; width: 7px; height: 7px; margin-top: -3.5px; border-radius: 50%; background: var(--color-stone); box-shadow: inset 0 1px 1px rgb(30 20 16 / .3); }
+.meja .tag { box-shadow: 0 2px 8px -2px rgb(30 20 16 / .35); padding-left: 28px; }
+.meja .tag::before { content: ''; position: absolute; left: 10px; top: 50%; width: 8px; height: 8px; margin-top: -4px; border-radius: 50%; background: var(--color-ink); opacity: .55; box-shadow: 0 0 0 2px rgb(30 20 16 / .12); }
 
 
 ::selection { background: var(--color-yellow); color: var(--color-ink); }
